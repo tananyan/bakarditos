@@ -514,6 +514,7 @@ function heroesView(){
  }).join('')+'</tbody></table></div><div class="empty">'+t('averageScope')+' · <span data-damage-progress>'+damageProgress()+'</span></div>':'<div class="empty">'+t('empty')+'</div>')+'</div>';
 }
 function render(){
+ if(state.loaded)try{localStorage.setItem("bakarditos-session",JSON.stringify({id:state.profile.account_id,tab:state.tab,filters:state.filters,modes:state.modes}));}catch{}
  document.documentElement.lang=state.lang;
  document.body?.classList.toggle('home-view',!state.loaded);
  $('#page-title').textContent=t('title');$('#subtitle').textContent=t('subtitle');
@@ -612,11 +613,23 @@ document.addEventListener('change',e=>{
 $('#profile-form').addEventListener('submit',e=>{e.preventDefault();loadProfile($('#steam-input').value);});
 $('#match-dialog').addEventListener('click',e=>{if(e.target===$('#match-dialog'))$('#match-dialog').close();});
 $('.brand').addEventListener('click',e=>{
- e.preventDefault();controller?.abort();clearFilterData();clearSearch();
+ e.preventDefault();try{localStorage.removeItem('bakarditos-session');}catch{}controller?.abort();clearFilterData();clearSearch();
  state.loaded=false;state.profile=null;state.wl=null;state.matches=[];state.heroStats=[];
  state.tab='overview';state.filters={};state.modes={turbo:false,other:false};appliedModes={...state.modes};
  state.busy=false;state.more=false;state.offset=0;
  $('#steam-input').value='';$('#load-button').disabled=false;setNotice();render();
 });
 render();
-
+async function restoreSession(){
+ let saved;try{saved=JSON.parse(localStorage.getItem('bakarditos-session')||'null');}catch{return;}
+ if(!saved||!accountId(String(saved.id||'')))return;
+ state.modes={turbo:saved.modes?.turbo===true,other:saved.modes?.other===true};
+ $('#steam-input').value=String(saved.id);
+ await loadProfile(String(saved.id));
+ if(!state.loaded||String(state.profile?.account_id)!==String(saved.id))return;
+ state.tab=['overview','matches','heroes'].includes(saved.tab)?saved.tab:'overview';
+ state.filters=Object.fromEntries(Object.entries(saved.filters||{}).filter(([k,v])=>['period','hero','outcome','role','mode','patch'].includes(k)&&typeof v==='string'));
+ render();
+ if(hasMatchFilters())await applyMatchFilters();
+}
+restoreSession();
