@@ -329,6 +329,7 @@ async function loadProfile(raw,{preserveTab=false}={}){
    if(signal.aborted)return;
    const [p,stats,page]=await Promise.all([get('/players/'+id,signal),modeStats(id,modes,signal),historyPage(id,modes,0,signal)]);
    if(signal.aborted)return;
+   $('#steam-input').value=id;
    state.profile={name:p.profile?.personaname||'Steam '+id,avatar:p.profile?.avatarfull||p.profile?.avatarmedium,rank_tier:p.rank_tier,account_id:id};
    state.wl=stats.wl;state.matches=page.matches;state.heroStats=stats.heroes;
    state.loaded=true;state.offset=page.offset;state.more=page.more;appliedModes={...modes};
