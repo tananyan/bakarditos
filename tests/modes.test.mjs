@@ -143,3 +143,12 @@ test('known Steam profile links work on static hosting',async()=>{
   assert.equal(await run("resolveVanity('BORISKA24')"),'188496558');
   await assert.rejects(run("resolveVanity('another-profile')"),/staticResolverMissing/);
 });
+
+test('starting a new search clears the previous profile',()=>{
+  const run=makeContext();
+  run("state.loaded=true;state.profile={account_id:'123'};state.matches=[{match_id:1}];state.heroStats=[{}];state.wl={win:3};state.filters={period:'30'};hidePreviousProfile()");
+  assert.equal(run('state.loaded'),false);
+  assert.equal(run('state.profile'),null);
+  assert.equal(run('state.matches.length+state.heroStats.length'),0);
+  assert.equal(run('Object.keys(state.filters).length'),0);
+});

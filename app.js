@@ -222,6 +222,15 @@ function clearSearch(){
  const box=$('#search-results');box.hidden=true;box.innerHTML='';
 }
 
+function hidePreviousProfile(){
+ if(!state.loaded)return;
+ syncUrl(true,true);
+ controller?.abort();clearFilterData();
+ state.loaded=false;state.profile=null;state.wl=null;state.matches=[];state.heroStats=[];
+ state.tab='overview';state.filters={};state.modes={turbo:false,other:false};appliedModes={...state.modes};
+ state.busy=false;state.more=false;state.offset=0;
+ $('#load-button').disabled=false;render();
+}
 async function searchProfiles(raw){
  let q=raw.trim();
  if(/^https?:\/\//i.test(q)){
@@ -230,6 +239,7 @@ async function searchProfiles(raw){
    q=decodeURIComponent(parts[1]||'');}catch{setNotice(t('badId'),true);return;}
  }
  if(q.length<3||q.length>80||/^\d+$/.test(q)){setNotice(t('badId'),true);return;}
+ hidePreviousProfile();
  clearSearch();searchController=new AbortController();const signal=searchController.signal;
  setNotice(t('loading'));
  try{
