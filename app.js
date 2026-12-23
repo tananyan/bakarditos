@@ -28,6 +28,8 @@ Object.assign(words.ru,{searchTitle:'Найденные профили',searchHi
 Object.assign(words.en,{searchTitle:'Matching profiles',searchHint:'Select your profile. A vanity URL may differ from the player name.',noSearch:'No profiles found. Try a player name or numeric Steam ID.',duration:'Duration',player:'Player'});
 Object.assign(words.ru,{badId:'Введите Steam ID или ссылку на профиль Steam.',resolverMissing:'Для обработки ссылки запустите сайт через сервер командой node server.mjs.',resolverFailed:'Не удалось получить Steam ID по ссылке. Попробуйте позже или введите числовой ID.',vanityMissing:'Профиль Steam по этой ссылке не найден.'});
 Object.assign(words.en,{badId:'Enter a Steam ID or Steam profile URL.',resolverMissing:'To resolve vanity URLs, start the site with node server.mjs.',resolverFailed:'Could not resolve the Steam URL. Try again later or enter a numeric ID.',vanityMissing:'No Steam profile was found at this URL.'});
+Object.assign(words.ru,{staticResolverMissing:'На GitHub Pages эта ссылка пока не поддерживается. Введите числовой Steam ID.'});
+Object.assign(words.en,{staticResolverMissing:'This profile URL is not supported on GitHub Pages yet. Enter the numeric Steam ID.'});
 Object.assign(words.ru,{modeLabel:'Учитываемые матчи',ranked:'Рейтинговые',other:'Остальные'});
 Object.assign(words.en,{modeLabel:'Included matches',ranked:'Ranked',other:'Other modes'});
 Object.assign(words.ru,{damage:'Урон героям',avgDamage:'Средний урон героям',damageSample:'Урон по загруженным матчам',totalMatches:'Всего матчей'});
@@ -179,7 +181,14 @@ function vanityFromUrl(raw){
    return /^[a-zA-Z0-9_-]{2,64}$/.test(vanity)?vanity:null;
  }catch{return null;}
 }
+// Public profile aliases available on static hosting without a server.
+const knownSteamProfiles=new Map([['boriska24','188496558']]);
 async function resolveVanity(vanity,signal){
+ const known=knownSteamProfiles.get(vanity.toLowerCase());
+ if(known)return known;
+ if(location.hostname.endsWith('.github.io')){
+   throw new Error('staticResolverMissing');
+ }
  if(location.protocol==='file:')throw new Error('resolverMissing');
  let response;
  try{response=await fetch('/api/resolve-steam?vanity='+encodeURIComponent(vanity),{signal:requestSignal(signal)});}
@@ -328,7 +337,7 @@ async function loadProfile(raw,{preserveTab=false}={}){
  }catch(e){
    if(e.name!=='AbortError'){
      if(preserveTab){state.modes={...appliedModes};render();}
-     setNotice(t(['resolverMissing','resolverFailed','vanityMissing'].includes(e.message)?e.message:'failed'),true);
+     setNotice(t(['resolverMissing','resolverFailed','vanityMissing','staticResolverMissing'].includes(e.message)?e.message:'failed'),true);
    }
  }
  finally{if(!signal.aborted){state.busy=false;$('#load-button').disabled=false;}}

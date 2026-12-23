@@ -134,3 +134,12 @@ test('hero averages and sorting handle zero and missing statistics',()=>{
   assert.match(run("heroesView()"),/data-tooltip="Среднее золото в минуту"/);
   assert.match(run("heroesView()"),/data-sort="assists"/);
 });
+test('known Steam profile links work on static hosting',async()=>{
+  const run=makeContext();
+  run("location.hostname='tananyan.github.io'");
+  const vanity=run("vanityFromUrl('https://steamcommunity.com/id/boriska24/')");
+  assert.equal(vanity,'boriska24');
+  assert.equal(await run('resolveVanity('+JSON.stringify(vanity)+')'),'188496558');
+  assert.equal(await run("resolveVanity('BORISKA24')"),'188496558');
+  await assert.rejects(run("resolveVanity('another-profile')"),/staticResolverMissing/);
+});
