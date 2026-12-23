@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const api = 'https://api.opendota.com/api';
 const cdn = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react';
 const words = {
-  ru:{overview:'Обзор',matches:'Матчи',heroes:'Герои',title:'Панель игрока',subtitle:'Статистика и история ваших игр в Dota 2',input:'Профиль Steam',load:'Загрузить',live:'Профиль',rank:'Ранг',unknown:'Неизвестен',winrate:'Винрейт',wins:'Победы',losses:'Поражения',games:'Матчи',kda:'Средний KDA',sample:'По загруженным матчам',recent:'Последние матчи',recentSub:'Недавние игры игрока',all:'Все матчи',hero:'Герой',result:'Результат',score:'K / D / A',items:'Предметы',date:'Дата',win:'Победа',loss:'Поражение',detail:'Детали',history:'История матчей',filter:'Фильтры по загруженной истории',period:'Период',any:'Все',days:'дн.',role:'Линия',safe:'Лёгкая',mid:'Центр',off:'Сложная',jungle:'Лес',mode:'Режим',patch:'Патч',resultFilter:'Исход',loadMore:'Загрузить ещё',heroStats:'Статистика героев',heroSub:'Результаты по каждому герою',played:'Игр',loading:'Загружаем данные…',badId:'Введите числовой Steam ID или ссылку вида steamcommunity.com/profiles/ID. Для ссылки /id/ нужен числовой ID из профиля.',failed:'Не удалось загрузить данные. Проверьте соединение и попробуйте снова.',private:'История недоступна или профиль закрыт. Проверьте настройки публичной истории матчей Dota 2.',empty:'Нет матчей по выбранным фильтрам.',close:'Закрыть',radiant:'Radiant',dire:'Dire',detailError:'Данные матча недоступны.',source:'Статистика Dota 2',unknownHero:'Неизвестный герой',loaded:'Загружено матчей',allTime:'По доступной истории',reset:'Сбросить',noItems:'Нет данных',allModes:'Все режимы',allRoles:'Все линии',allPatches:'Все патчи'},
+  ru:{overview:'Обзор',matches:'Матчи',heroes:'Герои',title:'Панель игрока',subtitle:'Статистика и история ваших игр в Dota 2',input:'Профиль Steam',load:'Загрузить',live:'Профиль',rank:'Ранг',unknown:'Неизвестен',winrate:'Винрейт',wins:'Победы',losses:'Поражения',games:'Матчи',kda:'Средний КДА',sample:'По загруженным матчам',recent:'Последние матчи',recentSub:'Недавние игры игрока',all:'Все матчи',hero:'Герой',result:'Результат',score:'У / С / П',items:'Предметы',date:'Дата',win:'Победа',loss:'Поражение',detail:'Детали',history:'История матчей',filter:'Фильтры по загруженной истории',period:'Период',any:'Все',days:'дн.',role:'Линия',safe:'Лёгкая',mid:'Центр',off:'Сложная',jungle:'Лес',mode:'Режим',patch:'Патч',resultFilter:'Исход',loadMore:'Загрузить ещё',heroStats:'Статистика героев',heroSub:'Результаты по каждому герою',played:'Игр',loading:'Загружаем данные…',badId:'Введите числовой Steam ID или ссылку вида steamcommunity.com/profiles/ID. Для ссылки /id/ нужен числовой ID из профиля.',failed:'Не удалось загрузить данные. Проверьте соединение и попробуйте снова.',private:'История недоступна или профиль закрыт. Проверьте настройки публичной истории матчей Dota 2.',empty:'Нет матчей по выбранным фильтрам.',close:'Закрыть',radiant:'Radiant',dire:'Dire',detailError:'Данные матча недоступны.',source:'Статистика Dota 2',unknownHero:'Неизвестный герой',loaded:'Загружено матчей',allTime:'По доступной истории',reset:'Сбросить',noItems:'Нет данных',allModes:'Все режимы',allRoles:'Все линии',allPatches:'Все патчи'},
   en:{overview:'Overview',matches:'Matches',heroes:'Heroes',title:'Player dashboard',subtitle:'Your Dota 2 statistics and match history',input:'Steam profile',load:'Load',live:'Profile',rank:'Rank',unknown:'Unknown',winrate:'Win rate',wins:'Wins',losses:'Losses',games:'Matches',kda:'Average KDA',sample:'Loaded matches',recent:'Recent matches',recentSub:'Latest player games',all:'All matches',hero:'Hero',result:'Result',score:'K / D / A',items:'Items',date:'Date',win:'Win',loss:'Loss',detail:'Details',history:'Match history',filter:'Filters on loaded history',period:'Period',any:'All',days:'days',role:'Lane',safe:'Safe lane',mid:'Mid lane',off:'Off lane',jungle:'Jungle',mode:'Mode',patch:'Patch',resultFilter:'Outcome',loadMore:'Load more',heroStats:'Hero statistics',heroSub:'Results by hero',played:'Games',loading:'Loading data…',badId:'Enter a numeric Steam ID or a steamcommunity.com/profiles/ID URL. Vanity URLs require a numeric ID from the profile.',failed:'Could not load data. Check your connection and try again.',private:'History is unavailable or the profile is private. Check public Dota match history settings.',empty:'No matches match these filters.',close:'Close',radiant:'Radiant',dire:'Dire',detailError:'Match data is unavailable.',source:'Dota 2 statistics',unknownHero:'Unknown hero',loaded:'Matches loaded',allTime:'Available history',reset:'Reset',noItems:'No data',allModes:'All modes',allRoles:'All lanes',allPatches:'All patches'}
 };
 const seedHeroes = [
@@ -45,11 +45,13 @@ const fmt = n => Number(n||0).toLocaleString(state.lang==='ru'?'ru-RU':'en-US');
 const avg = (arr,fn) => arr.length ? arr.reduce((s,x)=>s+Number(fn(x)||0),0)/arr.length : 0;
 const kda = m => (Number(m.kills||0)+Number(m.assists||0))/Math.max(1,Number(m.deaths||0));
 const dateText = sec => sec ? new Date(sec*1000).toLocaleDateString(state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}) : '—';
+Object.assign(words.ru,{eyebrow:'DOTA 2 / Профиль игрока',placeholder:'Ник, Steam ID или ссылка на профиль',language:'Язык',sections:'Разделы',modesLabel:'Режимы статистики',lastMatch:'Последний матч',loadedOf:'Загружено',of:'из',matchesWord:'матчей',scopeHelp:'Игры, победы и винрейт — по доступной истории. Средние показатели — по загруженным матчам.',net:'Стоимость героя',lh:'Добивания / Отказы',neutral:'Нейтральный предмет',tower:'Урон постройкам',teamScore:'Счёт команд',viewed:'Просматриваемый игрок'});
+Object.assign(words.en,{eyebrow:'DOTA 2 / Player profile',placeholder:'Name, Steam ID or profile URL',language:'Language',sections:'Sections',modesLabel:'Statistics modes',lastMatch:'Last match',loadedOf:'Loaded',of:'of',matchesWord:'matches',scopeHelp:'Games, wins and win rate use available history. Averages use loaded matches.',net:'Net worth',lh:'Last hits / Denies',neutral:'Neutral item',tower:'Building damage',teamScore:'Team score',viewed:'Viewed player'});
 const medalNames = ['','Herald','Guardian','Crusader','Archon','Legend','Ancient','Divine','Immortal'];
 function rankText(tier){
   if(!tier) return t('unknown');
   const major=Math.floor(tier/10), star=tier%10;
-  return (medalNames[major]||t('unknown'))+(major>0&&major<8&&star?' '+star:'');
+  return ((state.lang==='ru'?['','Рекрут','Страж','Рыцарь','Архонт','Легенда','Древний','Божество','Титан'][major]:medalNames[major])||t('unknown'))+(major>0&&major<8&&star?' '+star:'');
 }
 function rankIcon(tier){
  const major=Math.floor(Number(tier)/10),star=Number(tier)%10;
@@ -173,6 +175,18 @@ function accountId(raw){
  }catch{return null;}
 }
 let controller, searchController;
+let routing=false;
+function syncUrl(push=false,home=false){
+ if(typeof location.href!=='string'||typeof history==='undefined')return;
+ const url=new URL(location.href);
+ if(home){for(const k of ['id','tab','turbo','other','period','hero','outcome','role','mode','patch'])url.searchParams.delete(k);url.hash='';}
+ else if(state.loaded&&state.profile){url.searchParams.set('id',state.profile.account_id);url.searchParams.set('tab',state.tab);
+  for(const k of ['turbo','other']){if(state.modes[k])url.searchParams.set(k,'1');else url.searchParams.delete(k);}
+  for(const k of ['period','hero','outcome','role','mode','patch']){if(state.filters[k])url.searchParams.set(k,state.filters[k]);else url.searchParams.delete(k);}
+  url.hash='';}
+ else return;
+ if(url.href!==location.href)history[push?'pushState':'replaceState']({},'',url.href);
+}
 function vanityFromUrl(raw){
  try{
    const url=new URL(raw.trim()), parts=url.pathname.split('/').filter(Boolean);
@@ -207,14 +221,13 @@ function clearSearch(){
  if(searchController)searchController.abort();
  const box=$('#search-results');box.hidden=true;box.innerHTML='';
 }
+
 async function searchProfiles(raw){
  let q=raw.trim();
  if(/^https?:\/\//i.test(q)){
-   try{
-     const u=new URL(q), parts=u.pathname.split('/').filter(Boolean);
-     if(!['steamcommunity.com','www.steamcommunity.com'].includes(u.hostname.toLowerCase())||parts[0]?.toLowerCase()!=='id'){setNotice(t('badId'),true);return;}
-     q=decodeURIComponent(parts[1]||'');
-   }catch{setNotice(t('badId'),true);return;}
+   try{const u=new URL(q),parts=u.pathname.split('/').filter(Boolean);
+   if(!['steamcommunity.com','www.steamcommunity.com'].includes(u.hostname.toLowerCase())||parts[0]?.toLowerCase()!=='id'){setNotice(t('badId'),true);return;}
+   q=decodeURIComponent(parts[1]||'');}catch{setNotice(t('badId'),true);return;}
  }
  if(q.length<3||q.length>80||/^\d+$/.test(q)){setNotice(t('badId'),true);return;}
  clearSearch();searchController=new AbortController();const signal=searchController.signal;
@@ -223,12 +236,31 @@ async function searchProfiles(raw){
    const results=await get('/search?q='+encodeURIComponent(q),signal);
    if(signal.aborted)return;
    const box=$('#search-results');box.hidden=false;
-   box.innerHTML='<div class="panel"><div class="panel-head"><div><h2>'+t('searchTitle')+'</h2><p>'+t('searchHint')+'</p></div><button class="text-button" data-clear-search>'+t('close')+'</button></div>'+
-   (Array.isArray(results)&&results.length?'<div class="search-list">'+results.slice(0,12).map(p=>'<button class="search-result" data-profile="'+esc(p.account_id)+'"><span>'+esc(p.personaname||p.persona_name||'Steam')+'</span><small>Steam ID '+esc(p.account_id)+'</small></button>').join('')+'</div>':'<div class="empty">'+t('noSearch')+'</div>')+'</div>';
-   setNotice();
+   const profiles=Array.isArray(results)?results.slice(0,12):[];
+   box.innerHTML='<div class="panel"><div class="panel-head"><div><h2>'+t('searchTitle')+'</h2><p>'+t('searchHint')+'</p></div><button type="button" class="text-button" data-clear-search>'+t('close')+'</button></div>'+
+   (profiles.length?'<div class="search-list">'+profiles.map(p=>searchCard(p)).join('')+'</div>':'<div class="empty">'+t('noSearch')+'</div>')+'</div>';
+   setNotice();let index=0;
+   async function enrich(){
+     while(index<profiles.length&&!signal.aborted){
+       const p=profiles[index++];try{
+         const data=await get('/players/'+encodeURIComponent(p.account_id),signal);
+         let last=data.profile?.last_match_time;
+         if(!last){try{const recent=await get('/players/'+encodeURIComponent(p.account_id)+'/recentMatches',signal);last=recent?.[0]?.start_time;}catch{}}
+         if(signal.aborted)return;
+         const card=box.querySelector('[data-profile="'+CSS.escape(String(p.account_id))+'"]');
+         if(card)card.outerHTML=searchCard({...p,...data.profile,account_id:p.account_id,rank_tier:data.rank_tier,last_match_time:last});
+       }catch{}
+     }
+   }
+   await Promise.all([enrich(),enrich(),enrich()]);
  }catch(e){if(e.name!=='AbortError')setNotice(t('failed'),true);}
 }
-
+function searchCard(p){
+ const avatar=p.avatarfull||p.avatarmedium||p.avatar,name=p.personaname||p.persona_name||'Steam';
+ return '<button type="button" class="search-result" data-profile="'+esc(p.account_id)+'">'+
+ (avatar?'<img class="search-avatar" src="'+esc(avatar)+'" alt="">':'<span class="search-avatar search-initial">'+esc(name.slice(0,1).toUpperCase())+'</span>')+
+ '<span class="search-info"><strong>'+esc(name)+'</strong><small>Steam ID '+esc(p.account_id)+'</small><small>'+esc(rankText(p.rank_tier))+' · '+esc(t('lastMatch'))+' '+dateText(p.last_match_time)+'</small></span></button>';
+}
 function includesMode(match,modes){
  if(Number(match.lobby_type)===7)return true;
  if(Number(match.game_mode)===23)return modes.turbo;
@@ -334,6 +366,7 @@ async function loadProfile(raw,{preserveTab=false}={}){
    state.wl=stats.wl;state.matches=page.matches;state.heroStats=stats.heroes;
    state.loaded=true;state.offset=page.offset;state.more=page.more;appliedModes={...modes};
    state.filters={};if(!preserveTab)state.tab='overview';
+   if(!preserveTab&&!routing)syncUrl(true);
    setNotice(state.matches.length?'':t('private'));render();loadConstants();
  }catch(e){
    if(e.name!=='AbortError'){
@@ -383,7 +416,7 @@ function overview(){
 }
 function matchTable(ms,full){
  if(!ms.length)return '<div class="empty">'+t('empty')+'</div>';
- return '<div class="table-wrap"><table><thead><tr><th>'+t('hero')+'</th><th>'+t('result')+'</th><th>'+t('score')+'</th><th>GPM / XPM</th>'+(full?'<th>'+t('damage')+'</th><th>'+t('items')+'</th>':'')+'<th>'+t('date')+'</th><th></th></tr></thead><tbody>'+
+ return '<div class="table-wrap"><table><thead><tr><th>'+t('hero')+'</th><th>'+t('result')+'</th><th>'+t('score')+'</th><th>'+ (state.lang==='ru'?'З/м / О/м':'GPM / XPM') +'</th>'+(full?'<th>'+t('damage')+'</th><th>'+t('items')+'</th>':'')+'<th>'+t('date')+'</th><th></th></tr></thead><tbody>'+
  ms.map(m=>'<tr data-match-row="'+esc(m.match_id)+'" tabindex="0" aria-label="'+esc(t('detail')+' #'+m.match_id)+'"><td><div class="hero-cell">'+imgHero(m.hero_id)+esc(hero(m.hero_id).name)+'</div></td><td><span class="result '+(isWin(m)?'positive':'negative')+'">'+t(isWin(m)?'win':'loss')+'</span></td>'+
  '<td>'+[m.kills,m.deaths,m.assists].map(v=>v??'—').join(' / ')+'</td><td data-metric-match="'+esc(m.match_id)+'">'+metricText(m)+'</td>'+
  (full?'<td data-damage-match="'+esc(m.match_id)+'">'+damageText(m.hero_damage)+'</td><td data-match-items="'+esc(m.match_id)+'">'+itemsHtml(m)+'</td>':'')+'<td class="muted">'+dateText(m.start_time)+'</td><td><button class="row-action" data-match="'+esc(m.match_id)+'" aria-label="'+t('detail')+'">›</button></td></tr>').join('')+'</tbody></table></div>';
@@ -422,7 +455,7 @@ function matchesView(){
  const more=hasFilters?state.filterMore:state.more;
  return '<div class="stats summary-stats">'+stat(t('totalMatches'),count(wins+losses),scope,'◉')+
  stat(t('wins'),count(wins),scope,'↗','positive')+stat(t('losses'),count(losses),scope,'↘','negative')+'</div>'+
- '<div class="panel"><div class="panel-head"><div><h2>'+t('history')+'</h2><p>'+t('filter')+' · '+fmt(state.matches.length)+'</p></div>'+
+ '<div class="panel"><div class="panel-head"><div><h2>'+t('history')+'</h2><p>'+t('loadedOf')+' '+fmt(state.matches.length)+' '+t('of')+' '+fmt(Number(state.wl?.win||0)+Number(state.wl?.lose||0))+' '+t('matchesWord')+'</p></div>'+
  '<button class="text-button" data-reset>'+t('reset')+'</button></div><div class="filters">'+
  selectFilter('period',t('allPeriod'),[7,30,90,365].map(n=>[n,n+' '+t('days')]))+
  selectFilter('hero',t('hero'),heroIds.map(id=>[id,hero(id).name]))+
@@ -504,10 +537,10 @@ function heroSortHeader(key,label,help){
 }
 function heroesView(){
  const hs=sortedHeroes();
- const columns=[['hero',t('hero'),t('heroHelp')],['games',t('played'),t('gamesHelp')],['wins',t('wins'),t('winsHelp')],['rate','WR',t('rateHelp')],
-   ['gpm','GPM',t('avgGpm')],['xpm','XPM',t('avgXpm')],['kills','K',t('avgKills')],['deaths','D',t('avgDeaths')],['assists','A',t('avgAssists')],
-   ['kda','KDA',t('avgKda')],['damage','DMG',t('avgDamage')]];
- return '<div class="panel"><div class="panel-head"><div><h2>'+t('heroStats')+'</h2><p>'+t('heroSub')+'</p></div></div>'+
+ const columns=[['hero',t('hero'),t('heroHelp')],['games',t('played'),t('gamesHelp')],['wins',t('wins'),t('winsHelp')],['rate',state.lang==='ru'?'ВР':'WR',t('rateHelp')],
+   ['gpm',state.lang==='ru'?'З/м':'GPM',t('avgGpm')],['xpm',state.lang==='ru'?'О/м':'XPM',t('avgXpm')],['kills',state.lang==='ru'?'У':'K',t('avgKills')],['deaths',state.lang==='ru'?'С':'D',t('avgDeaths')],['assists',state.lang==='ru'?'П':'A',t('avgAssists')],
+   ['kda',state.lang==='ru'?'КДА':'KDA',t('avgKda')],['damage',state.lang==='ru'?'Урон':'DMG',t('avgDamage')]];
+ return '<div class="panel"><div class="panel-head"><div><h2>'+t('heroStats')+'</h2><p>'+t('heroSub')+' · '+t('scopeHelp')+'</p></div></div>'+
  (hs.length?'<div class="table-wrap"><table id="hero-table"><thead><tr>'+columns.map(([key,label,help])=>heroSortHeader(key,label,help)).join('')+'</tr></thead><tbody>'+
  hs.map(h=>{const rate=h.games?100*h.win/h.games:0,values=heroAverages(h.hero_id);
    const averages=['gpm','xpm','kills','deaths','assists','kda','damage'].map(key=>'<td data-hero-average="'+key+'" data-hero-id="'+esc(h.hero_id)+'">'+heroAverageText(key,values[key])+'</td>').join('');
@@ -515,6 +548,9 @@ function heroesView(){
  }).join('')+'</tbody></table></div><div class="empty">'+t('averageScope')+' · <span data-damage-progress>'+damageProgress()+'</span></div>':'<div class="empty">'+t('empty')+'</div>')+'</div>';
 }
 function render(){
+ if(!routing)syncUrl();
+ $('#eyebrow-label').textContent=t('eyebrow');$('#steam-input').placeholder=t('placeholder');
+ $('.language').setAttribute('aria-label',t('language'));$('#nav').setAttribute('aria-label',t('sections'));$('.mode-options').setAttribute('aria-label',t('modesLabel'));
  if(state.loaded)try{localStorage.setItem("bakarditos-session",JSON.stringify({id:state.profile.account_id,tab:state.tab,filters:state.filters,modes:state.modes}));}catch{}
  document.documentElement.lang=state.lang;
  document.body?.classList.toggle('home-view',!state.loaded);
@@ -561,16 +597,21 @@ async function loadMore(){
 function damageText(value){
  return value==null||!Number.isFinite(Number(value))?'—':fmt(value);
 }
-function detailBody(m){
+
+function detailBody(m,id){
  if(!m.players?.length)return '<div class="empty">'+t('detailError')+'</div>';
- const team=(radiant)=>{
+ const source=[...state.matches,...(state.filterMatches||[])].find(x=>String(x.match_id)===String(id));
+ const viewed=p=>p.account_id!=null&&String(p.account_id)===String(state.profile?.account_id)||source&&p.player_slot===source.player_slot;
+ const value=v=>v==null?'—':fmt(v);
+ const neutral=p=>{const item=itemMap[p.item_neutral];return item?'<img class="item" title="'+esc(item.name)+'" alt="'+esc(item.name)+'" src="'+cdn+'/items/'+esc(item.icon)+'.png">':p.item_neutral?'#'+esc(p.item_neutral):'—';};
+ const team=radiant=>{
   const ps=m.players.filter(p=>(p.player_slot<128)===radiant);
   return '<div class="team-title '+(radiant?'radiant':'dire')+'">'+t(radiant?'radiant':'dire')+
-    (Boolean(m.radiant_win)===radiant?' · '+t('win'):'')+'</div><div class="table-wrap"><table><thead><tr><th>'+t('hero')+'</th><th>'+t('score')+'</th><th>GPM / XPM</th><th>'+t('damage')+'</th><th>'+t('items')+'</th></tr></thead><tbody>'+
-    ps.map(p=>'<tr><td><div class="hero-cell">'+imgHero(p.hero_id)+esc(hero(p.hero_id).name)+'<small class="player-name">'+esc(p.personaname||p.name||'')+'</small></div></td><td>'+
-    [p.kills,p.deaths,p.assists].map(v=>v??'—').join(' / ')+'</td><td>'+(p.gold_per_min??'—')+' / '+(p.xp_per_min??'—')+'</td><td>'+damageText(p.hero_damage)+'</td><td>'+itemsHtml(p)+'</td></tr>').join('')+'</tbody></table></div>';
+   (Boolean(m.radiant_win)===radiant?' · '+t('win'):'')+'</div><div class="table-wrap"><table><thead><tr><th>'+t('hero')+'</th><th>'+t('score')+'</th><th>'+(state.lang==='ru'?'З/м / О/м':'GPM / XPM')+'</th><th>'+t('damage')+'</th><th>'+t('net')+'</th><th>'+t('lh')+'</th><th>'+t('tower')+'</th><th>'+t('items')+'</th><th>'+t('neutral')+'</th></tr></thead><tbody>'+
+   ps.map(p=>'<tr class="'+(viewed(p)?'viewed-player':'')+'"><td><div class="hero-cell">'+imgHero(p.hero_id)+esc(hero(p.hero_id).name)+'<small class="player-name">'+esc(p.personaname||p.name||'')+(viewed(p)?' · '+t('viewed'):'')+'</small></div></td><td>'+
+   [p.kills,p.deaths,p.assists].map(v=>v??'—').join(' / ')+'</td><td>'+(p.gold_per_min??'—')+' / '+(p.xp_per_min??'—')+'</td><td>'+damageText(p.hero_damage)+'</td><td>'+value(p.net_worth)+'</td><td>'+value(p.last_hits)+' / '+value(p.denies)+'</td><td>'+value(p.tower_damage)+'</td><td>'+itemsHtml(p)+'</td><td>'+neutral(p)+'</td></tr>').join('')+'</tbody></table></div>';
  };
- return '<div class="match-meta">'+t('duration')+' · '+Math.floor((m.duration||0)/60)+':'+String((m.duration||0)%60).padStart(2,'0')+'</div>'+team(true)+team(false);
+ return '<div class="match-meta">'+t('teamScore')+' · '+(m.radiant_score??'—')+' : '+(m.dire_score??'—')+' · '+t('duration')+' · '+Math.floor((m.duration||0)/60)+':'+String((m.duration||0)%60).padStart(2,'0')+'</div>'+team(true)+team(false);
 }
 async function openMatch(id){
  const dialog=$('#match-dialog'), box=$('#dialog-content');
@@ -578,7 +619,7 @@ async function openMatch(id){
  dialog.showModal();
  try{
    const m=await getMatch(id);
-   if(dialog.open&&box.querySelector('#detail-body'))box.querySelector('#detail-body').outerHTML='<div id="detail-body">'+detailBody(m)+'</div>';
+   if(dialog.open&&box.querySelector('#detail-body'))box.querySelector('#detail-body').outerHTML='<div id="detail-body">'+detailBody(m,id)+'</div>';
  }catch{if(dialog.open&&box.querySelector('#detail-body'))box.querySelector('#detail-body').textContent=t('detailError');}
 }
 document.addEventListener('click',e=>{
@@ -590,7 +631,7 @@ document.addEventListener('click',e=>{
    heroSort={key,direction:heroSort.key===key?(heroSort.direction==='asc'?'desc':'asc'):(key==='hero'?'asc':'desc')};
    render();document.querySelector('[data-sort="'+key+'"]')?.focus();return;
  }
- if(b.dataset.tab){state.tab=b.dataset.tab;render();}
+ if(b.dataset.tab){state.tab=b.dataset.tab;syncUrl(true);render();}
  if(b.dataset.lang){state.lang=b.dataset.lang;localStorage.setItem('bakarditos-lang',state.lang);render();}
  if(b.dataset.match)openMatch(b.dataset.match);
  if(b.dataset.profile){$('#steam-input').value=b.dataset.profile;loadProfile(b.dataset.profile);}
@@ -614,7 +655,7 @@ document.addEventListener('change',e=>{
 $('#profile-form').addEventListener('submit',e=>{e.preventDefault();loadProfile($('#steam-input').value);});
 $('#match-dialog').addEventListener('click',e=>{if(e.target===$('#match-dialog'))$('#match-dialog').close();});
 $('.brand').addEventListener('click',e=>{
- e.preventDefault();try{localStorage.removeItem('bakarditos-session');}catch{}controller?.abort();clearFilterData();clearSearch();
+ e.preventDefault();syncUrl(true,true);try{localStorage.removeItem('bakarditos-session');}catch{}controller?.abort();clearFilterData();clearSearch();
  state.loaded=false;state.profile=null;state.wl=null;state.matches=[];state.heroStats=[];
  state.tab='overview';state.filters={};state.modes={turbo:false,other:false};appliedModes={...state.modes};
  state.busy=false;state.more=false;state.offset=0;
@@ -622,15 +663,21 @@ $('.brand').addEventListener('click',e=>{
 });
 render();
 async function restoreSession(){
- let saved;try{saved=JSON.parse(localStorage.getItem('bakarditos-session')||'null');}catch{return;}
- if(!saved||!accountId(String(saved.id||'')))return;
- state.modes={turbo:saved.modes?.turbo===true,other:saved.modes?.other===true};
- $('#steam-input').value=String(saved.id);
- await loadProfile(String(saved.id));
- if(!state.loaded||String(state.profile?.account_id)!==String(saved.id))return;
- state.tab=['overview','matches','heroes'].includes(saved.tab)?saved.tab:'overview';
- state.filters=Object.fromEntries(Object.entries(saved.filters||{}).filter(([k,v])=>['period','hero','outcome','role','mode','patch'].includes(k)&&typeof v==='string'));
- render();
- if(hasMatchFilters())await applyMatchFilters();
+ if(typeof location.href!=='string')return;
+ const url=new URL(location.href),id=accountId(url.searchParams.get('id')||'');
+ if(!id)return;
+ const tab=url.searchParams.get('tab');routing=true;
+ state.modes={turbo:url.searchParams.get('turbo')==='1',other:url.searchParams.get('other')==='1'};
+ try{
+ $('#steam-input').value=id;await loadProfile(id,{preserveTab:true});
+ if(state.loaded&&String(state.profile?.account_id)===id){state.tab=['overview','matches','heroes'].includes(tab)?tab:'overview';
+ state.filters=Object.fromEntries(['period','hero','outcome','role','mode','patch'].filter(k=>url.searchParams.get(k)).map(k=>[k,url.searchParams.get(k)]));
+ render();if(hasMatchFilters())await applyMatchFilters();}
+ }finally{routing=false;}
 }
+window.addEventListener?.('popstate',()=>{
+ const url=new URL(location.href);
+ if(url.searchParams.has('id')){restoreSession();return;}
+ controller?.abort();clearFilterData();clearSearch();state.loaded=false;state.profile=null;state.matches=[];state.heroStats=[];state.wl=null;state.tab='overview';state.filters={};state.modes={turbo:false,other:false};$('#steam-input').value='';setNotice();render();
+});
 restoreSession();

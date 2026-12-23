@@ -4,27 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101116">
+  <meta name="description" content="Статистика игрока Dota 2, история матчей и результаты по героям.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath fill=%27%23ff705b%27 d=%27M7 3 35 9 29 36 3 29z%27/%3E%3Cpath fill=%27%2314151a%27 d=%27m12 11 15 13-3 5L9 16z%27/%3E%3C/svg%3E">
   <title>bakarditos — Dota 2</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=5" defer></script>
 </head>
 <body class="home-view">
   <header class="topbar">
     <div class="top-inner">
-      <a class="brand" href="#" aria-label="bakarditos">
+      <a class="brand" href="./" aria-label="bakarditos">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M7 3 35 9 29 36 3 29z"/><path fill="#14151a" d="m12 11 15 13-3 5L9 16zm12 1 4 2-1 5-5-4z"/></svg>
         <span>bakarditos</span>
       </a>
-      <div class="language" aria-label="Language"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+      <div class="language" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
     </div>
   </header>
   <main>
     <section class="intro">
-      <div><div class="eyebrow"><span class="live-dot"></span> DOTA 2 / PLAYER HUB</div>
+      <div><div class="eyebrow"><span class="live-dot"></span> <span id="eyebrow-label">DOTA 2 / Профиль игрока</span></div>
         <h1 id="page-title"></h1><p id="subtitle"></p></div>
       <form id="profile-form" class="profile-form">
         <label for="steam-input" id="input-label"></label>
-        <div class="input-row"><input id="steam-input" autocomplete="off" required><button class="primary" id="load-button"></button></div>
+        <div class="input-row"><input placeholder="Ник, Steam ID или ссылка на профиль" id="steam-input" autocomplete="off" required><button type="submit" class="primary" id="load-button"></button></div>
       </form>
     </section>
     <section id="search-results" hidden></section>

@@ -55,3 +55,5 @@ th[aria-sort=ascending] .sort-indicator,th[aria-sort=descending] .sort-indicator
 #hero-table .sort-button::after{content:attr(data-tooltip);position:absolute;top:calc(100% + 7px);left:0;z-index:5;display:none;width:max-content;max-width:210px;padding:7px 10px;border:1px solid #6b4840;border-radius:6px;background:#30252a;color:#ffd2c6;box-shadow:0 5px 15px #0006;font:600 12px/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:normal;text-transform:none;white-space:normal;pointer-events:none}
 #hero-table .sort-button:hover::after,#hero-table .sort-button:focus-visible::after{display:block}
 #hero-table th:last-child .sort-button::after{left:auto;right:0}
+
+#search-results{margin-top:16px}.search-result{flex-direction:row;align-items:center;gap:12px}.search-avatar{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}.search-initial{display:grid;place-items:center;background:#34303a;color:#ffae9b;font-weight:800}.search-info{display:flex;flex-direction:column;gap:3px;min-width:0}.search-info strong{overflow-wrap:anywhere}.viewed-player{background:#ff705b20;box-shadow:inset 3px 0 #ff705b}.viewed-player td{color:#ffd2c6}
