@@ -45,8 +45,8 @@ const fmt = n => Number(n||0).toLocaleString(state.lang==='ru'?'ru-RU':'en-US');
 const avg = (arr,fn) => arr.length ? arr.reduce((s,x)=>s+Number(fn(x)||0),0)/arr.length : 0;
 const kda = m => (Number(m.kills||0)+Number(m.assists||0))/Math.max(1,Number(m.deaths||0));
 function dateText(value){ if(!value)return '—';const date=new Date(typeof value==='number'||/^\d+$/.test(String(value))?Number(value)*1000:value);return Number.isNaN(date.getTime())?'—':date.toLocaleDateString(state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}); }
-Object.assign(words.ru,{eyebrow:'DOTA 2 / Профиль игрока',placeholder:'Ник, Steam ID или ссылка на профиль',language:'Язык',sections:'Разделы',modesLabel:'Режимы статистики',lastMatch:'Последний матч',loadedOf:'Загружено',of:'из',matchesWord:'матчей',scopeHelp:'Игры, победы и винрейт — по доступной истории. Средние показатели — по загруженным матчам.',net:'Стоимость героя',lh:'Добивания / Отказы',neutral:'Нейтральный предмет',tower:'Урон постройкам',teamScore:'Счёт команд',viewed:'Просматриваемый игрок'});
-Object.assign(words.en,{eyebrow:'DOTA 2 / Player profile',placeholder:'Name, Steam ID or profile URL',language:'Language',sections:'Sections',modesLabel:'Statistics modes',lastMatch:'Last match',loadedOf:'Loaded',of:'of',matchesWord:'matches',scopeHelp:'Games, wins and win rate use available history. Averages use loaded matches.',net:'Net worth',lh:'Last hits / Denies',neutral:'Neutral item',tower:'Building damage',teamScore:'Team score',viewed:'Viewed player'});
+Object.assign(words.ru,{eyebrow:'DOTA 2 / Профиль игрока',placeholder:'Ник, Steam ID или ссылка на профиль',language:'Язык',sections:'Разделы',modesLabel:'Режимы статистики',lastMatch:'Последний матч',loadedOf:'Загружено',of:'из',matchesWord:'матчей',scopeHelp:'Игры, победы и винрейт — по доступной истории. Средние показатели — по загруженным матчам.',net:'Ценность',lh:'Добивания / Денаи',neutral:'Нейтральный предмет',tower:'Урон постройкам',teamScore:'Счёт команд',viewed:'Просматриваемый игрок',rankedType:'Рейтинговый',turboType:'Turbo',otherType:'Остальной'});
+Object.assign(words.en,{eyebrow:'DOTA 2 / Player profile',placeholder:'Name, Steam ID or profile URL',language:'Language',sections:'Sections',modesLabel:'Statistics modes',lastMatch:'Last match',loadedOf:'Loaded',of:'of',matchesWord:'matches',scopeHelp:'Games, wins and win rate use available history. Averages use loaded matches.',net:'Net worth',lh:'Last hits / Denies',neutral:'Neutral item',tower:'Building damage',teamScore:'Team score',viewed:'Viewed player',rankedType:'Ranked',turboType:'Turbo',otherType:'Other'});
 const medalNames = ['','Herald','Guardian','Crusader','Archon','Legend','Ancient','Divine','Immortal'];
 function rankText(tier){
   if(!tier) return t('unknown');
@@ -276,6 +276,11 @@ function includesMode(match,modes){
  if(Number(match.game_mode)===23)return modes.turbo;
  return modes.other;
 }
+function matchType(match){
+ if(Number(match.lobby_type)===7)return t('rankedType');
+ if(Number(match.game_mode)===23)return t('turboType');
+ return t('otherType');
+}
 async function modeStats(id,modes,signal){
  const read=async params=>{
    const base='/players/'+id, query='?significant=0'+params;
@@ -426,8 +431,9 @@ function overview(){
 }
 function matchTable(ms,full){
  if(!ms.length)return '<div class="empty">'+t('empty')+'</div>';
+ const showType=state.modes.turbo||state.modes.other;
  return '<div class="table-wrap"><table><thead><tr><th>'+t('hero')+'</th><th>'+t('result')+'</th><th>'+t('score')+'</th><th>'+ (state.lang==='ru'?'З/м / О/м':'GPM / XPM') +'</th>'+(full?'<th>'+t('damage')+'</th><th>'+t('items')+'</th>':'')+'<th>'+t('date')+'</th><th></th></tr></thead><tbody>'+
- ms.map(m=>'<tr data-match-row="'+esc(m.match_id)+'" tabindex="0" aria-label="'+esc(t('detail')+' #'+m.match_id)+'"><td><div class="hero-cell">'+imgHero(m.hero_id)+esc(hero(m.hero_id).name)+'</div></td><td><span class="result '+(isWin(m)?'positive':'negative')+'">'+t(isWin(m)?'win':'loss')+'</span></td>'+
+ ms.map(m=>'<tr data-match-row="'+esc(m.match_id)+'" tabindex="0" aria-label="'+esc(t('detail')+' #'+m.match_id)+'"><td><div class="hero-cell">'+imgHero(m.hero_id)+esc(hero(m.hero_id).name)+'</div></td><td><div class="match-result"><span class="result '+(isWin(m)?'positive':'negative')+'">'+t(isWin(m)?'win':'loss')+'</span>'+(showType?'<span class="match-type-tag">'+esc(matchType(m))+'</span>':'')+'</div></td>'+ 
  '<td>'+[m.kills,m.deaths,m.assists].map(v=>v??'—').join(' / ')+'</td><td data-metric-match="'+esc(m.match_id)+'">'+metricText(m)+'</td>'+
  (full?'<td data-damage-match="'+esc(m.match_id)+'">'+damageText(m.hero_damage)+'</td><td data-match-items="'+esc(m.match_id)+'">'+itemsHtml(m)+'</td>':'')+'<td class="muted">'+dateText(m.start_time)+'</td><td><button class="row-action" data-match="'+esc(m.match_id)+'" aria-label="'+t('detail')+'">›</button></td></tr>').join('')+'</tbody></table></div>';
 }
